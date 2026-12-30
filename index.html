@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#241a19"><title>THEJU — A Little World of Her Own</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+:root{--ink:#2a201d;--cream:#f5ead9;--paper:#fff9ef;--rust:#a64e38;--rose:#d9a79b;--gold:#c8a66e;--muted:#78695e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+nav{height:76px;padding:0 7vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d1bea5;font:10px 'DM Mono';letter-spacing:.17em;text-transform:uppercase}
+.logo{font:600 25px 'Playfair Display';letter-spacing:.02em;text-transform:none}.logo b{color:var(--rust);font-weight:500}.nav-note{color:var(--muted)}
+.hero{min-height:680px;padding:78px 10vw 85px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;position:relative}
+.kicker,.mono{font:10px 'DM Mono';letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
+h1{font:600 clamp(76px,11vw,145px)/.78 'Playfair Display';letter-spacing:-.075em;margin:30px 0 28px}h1 span{display:block;color:var(--rust);font-style:italic;margin-left:8vw}
+.hero-copy{font-size:15px;line-height:1.9;color:#6e5e53;max-width:390px}.pill{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:13px 18px;border:1px solid #c9b395;border-radius:40px;font:10px 'DM Mono';letter-spacing:.12em;text-transform:uppercase}.pill i{font-style:normal;color:var(--rust);font-size:17px}
+.stage{height:480px;position:relative;display:grid;place-items:center}.halo{width:min(34vw,370px);aspect-ratio:1;border-radius:50%;background:#e1c9a8;box-shadow:0 0 0 1px #c9ae89,0 0 0 17px #f0dfc9;animation:breathe 5s ease-in-out infinite}
+.arch{position:absolute;width:59%;height:83%;bottom:0;left:21%;border-radius:48% 48% 8px 8px;background:linear-gradient(145deg,#b76750,#713c33 68%,#342522);box-shadow:20px 25px 55px #49302728;overflow:hidden;animation:float 6s ease-in-out infinite}
+.arch:before{content:"T";position:absolute;inset:0;display:grid;place-items:center;color:#f0d4b1;font:italic 220px 'Playfair Display';opacity:.83}
+.arch:after{content:"A LITTLE BIT OF MAGIC";position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#f9ead5;font:9px 'DM Mono';letter-spacing:.2em}
+.orbit{position:absolute;inset:7%;border:1px dashed #b88f6c;border-radius:50%;animation:spin 35s linear infinite}.orbit:after{content:"✿";position:absolute;top:7%;left:8%;font-size:28px;color:var(--rust);animation:spin 35s linear infinite reverse}
+.stamp{position:absolute;z-index:2;left:0;bottom:12%;background:var(--paper);padding:17px 20px;box-shadow:0 12px 30px #39291d20;transform:rotate(-8deg);font:italic 17px 'Playfair Display';animation:wiggle 5s ease-in-out infinite}
+.stamp small{display:block;margin-top:6px;color:var(--rust);font:9px 'DM Mono';letter-spacing:.15em}
+.spark{position:absolute;color:var(--rust);font-size:32px;animation:twinkle 2.8s ease-in-out infinite}.s1{top:4%;right:8%}.s2{bottom:12%;right:5%;animation-delay:1s}.s3{top:26%;left:4%;font-size:19px;animation-delay:1.5s}
+.marquee{background:var(--rust);color:#f8ead6;padding:15px 0;overflow:hidden;white-space:nowrap;font:10px 'DM Mono';letter-spacing:.22em;text-transform:uppercase}.marquee span{display:inline-block;animation:marquee 26s linear infinite}
+.section{padding:105px 12vw}.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:43px}.heading h2{font:500 clamp(38px,5vw,60px)/1.02 'Playfair Display';letter-spacing:-.04em;margin:13px 0 0}.heading p{font:10px/1.8 'DM Mono';letter-spacing:.1em;text-align:right;color:var(--muted)}
+.letter-card{max-width:850px;margin:auto;background:var(--paper);padding:clamp(28px,6vw,70px);border:1px solid #e6d7c2;box-shadow:0 22px 60px #52392310;position:relative;transform:rotate(-.35deg);transition:transform .4s}.letter-card:hover{transform:rotate(0) translateY(-5px)}.letter-card:after{content:"✳";position:absolute;right:26px;top:18px;color:var(--gold);font-size:24px}
+.letter-top{display:flex;justify-content:space-between;border-bottom:1px solid #e6d8c4;padding-bottom:17px;color:var(--rust);font:9px 'DM Mono';letter-spacing:.15em;text-transform:uppercase}.letter{max-width:620px;margin:40px auto 10px;font:clamp(18px,2vw,22px)/1.8 'Playfair Display'}.letter p{margin:0 0 18px}.signature{font:italic 30px 'Playfair Display';color:var(--rust);margin-top:28px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{min-height:250px;padding:25px;background:#e8d9c5;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s}.card:nth-child(2){background:#d9b9aa}.card:nth-child(3){background:#c9c8ae}.card:hover{transform:translateY(-9px) rotate(-1deg);box-shadow:0 18px 35px #4430201c}.card-no{font:9px 'DM Mono';letter-spacing:.15em}.card-icon{font-size:34px;color:#934b38;display:inline-block;animation:tinybounce 3s ease-in-out infinite}.card h3{font:500 28px 'Playfair Display';margin:9px 0}.card p{font-size:12px;line-height:1.65;color:#5f5045;margin:0;max-width:220px}
+.quote{background:#2b211e;color:var(--cream);text-align:center;padding:100px 10vw}.quote .mono{color:#d6aa91}.quote blockquote{font:italic clamp(30px,5vw,58px)/1.25 'Playfair Display';max-width:850px;margin:25px auto}
+.final{text-align:center;padding:110px 8vw 120px;position:relative}.final h2{font:500 clamp(55px,8vw,95px)/.95 'Playfair Display';margin:22px 0}.final h2 em{color:var(--rust)}.final p{font-size:14px;line-height:1.8;color:var(--muted)}
+button{margin-top:25px;border:0;border-radius:40px;background:var(--rust);color:#fff5e9;padding:16px 24px;font:10px 'DM Mono';letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:.25s;box-shadow:0 7px 0 #713626}button:hover{transform:translateY(-4px);box-shadow:0 11px 0 #713626}button:active{transform:translateY(3px);box-shadow:0 3px 0 #713626}
+.reveal{display:none;max-width:490px;margin:26px auto 0;padding:25px;background:var(--paper);border:1px solid #e3d3bd;font:italic 20px/1.65 'Playfair Display'}.reveal.show{display:block;animation:pop .5s cubic-bezier(.2,.8,.2,1)}
+footer{border-top:1px solid #d1bea5;padding:25px 7vw;display:flex;justify-content:space-between;color:var(--muted);font:9px 'DM Mono';letter-spacing:.14em;text-transform:uppercase}
+.float-heart{position:fixed;bottom:-30px;z-index:8;pointer-events:none;color:var(--rust);animation:riseHeart 5s linear forwards}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.fade.in{opacity:1;transform:none}
+@keyframes breathe{50%{transform:scale(1.045)}}@keyframes float{50%{transform:translateY(-12px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes wiggle{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-5deg) translateY(-7px)}}@keyframes twinkle{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(18deg)}}@keyframes tinybounce{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(5deg)}}@keyframes marquee{to{transform:translateX(-50%)}}@keyframes pop{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:none}}@keyframes riseHeart{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media(max-width:760px){nav{height:65px;padding:0 6vw}.nav-note{font-size:8px}.hero{grid-template-columns:1fr;padding:65px 8vw 42px;gap:0}.stage{height:350px}.halo{width:255px}.arch{width:59%;height:82%;left:21%}.stamp{left:0;bottom:8%}.section{padding:78px 7vw}.heading{display:block}.heading p{text-align:left;margin-top:15px}.cards{grid-template-columns:1fr}.card{min-height:205px}.quote{padding:78px 8vw}.final{padding:85px 7vw}footer{gap:12px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* EXTRA THEJU MAGIC */
+:root{--scroll-progress:0%}
+.progress-line{position:fixed;z-index:30;top:0;left:0;height:3px;width:var(--scroll-progress);background:linear-gradient(90deg,#d9a79b,#c8a66e,#a64e38);box-shadow:0 0 12px #c8a66e88;transition:width .08s linear}
+.cursor-glow{position:fixed;z-index:9;pointer-events:none;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#d9a79b22,transparent 68%);transform:translate(-50%,-50%)}
+.petal{position:fixed;z-index:7;top:-35px;pointer-events:none;color:#b96e5c;text-shadow:0 2px 5px #5c382522;animation:petalFall linear forwards;opacity:.85}
+.twinkle-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.twinkle-dot{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff0c8;box-shadow:0 0 12px 4px #f8dfae88;animation:twinkleFloat 3s ease-in-out infinite}
+.hero .kicker:after{content:' ✧';display:inline-block;animation:spin 7s linear infinite;color:var(--gold)}
+.logo{transition:letter-spacing .3s,color .3s}.logo:hover{letter-spacing:.1em;color:var(--rust)}
+.pill{transition:transform .3s,background .3s}.pill:hover{transform:translateY(-4px) rotate(-2deg);background:#fff8ed}
+.card:before{content:'';position:absolute;inset:-70% -30%;background:linear-gradient(110deg,transparent 42%,#fff8ed55 50%,transparent 58%);transform:translateX(-70%) rotate(12deg);transition:transform .8s;pointer-events:none}.card:hover:before{transform:translateX(70%) rotate(12deg)}
+.letter-card:before{content:'♡';position:absolute;left:20px;bottom:14px;color:#d9a79b55;font:28px 'Playfair Display';animation:heartbeat 2s ease-in-out infinite}
+.stage .arch{transition:filter .5s}.stage:hover .arch{filter:saturate(1.15) brightness(1.06)}
+.stage:hover .halo{animation:breathe 1.8s ease-in-out infinite}
+.marquee span{will-change:transform}
+.final button{position:relative;overflow:hidden}.final button:after{content:'';position:absolute;top:-60%;left:-50%;width:35%;height:220%;background:#fff5e955;transform:rotate(25deg);animation:buttonShine 4s ease-in-out infinite}
+footer span:last-child{animation:footerBlink 3s ease-in-out infinite}
+@keyframes petalFall{0%{transform:translate3d(0,-20px,0) rotate(0deg);opacity:0}10%{opacity:.85}50%{transform:translate3d(var(--drift),50vh,0) rotate(220deg)}100%{transform:translate3d(calc(var(--drift)*-.6),110vh,0) rotate(520deg);opacity:0}}
+@keyframes twinkleFloat{0%,100%{opacity:.15;transform:scale(.5) translateY(0)}50%{opacity:1;transform:scale(1.5) translateY(-9px)}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.13)}}
+@keyframes buttonShine{0%,55%{left:-55%}85%,100%{left:130%}}
+@keyframes footerBlink{0%,100%{opacity:.65}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.petal,.cursor-glow,.progress-line{display:none!important}}
+
+</style></head>
+<body>
+<nav><a class="logo" href="#home">THEJU<span> ✳</span></a><div class="nav-note">A little world, all yours ♡</div></nav>
+<main>
+<section class="hero" id="home">
+ <div class="fade"><div class="kicker">A little celebration of you</div><h1>Oh,<span>Theju.</span></h1><p class="hero-copy">For the girl who makes the little things feel lovely. A tiny digital world made with warmth, wonder, and a whole lot of affection — just for you.</p><div class="pill"><i>✿</i> One of one · Always wonderful</div></div>
+ <div class="stage fade"><div class="halo"></div><div class="orbit"></div><div class="arch"></div><div class="stamp">a little note for you<small>TO THE ONE & ONLY THEJU</small></div><span class="spark s1">✧</span><span class="spark s2">✳</span><span class="spark s3">♡</span></div>
+</section>
+<div class="marquee"><span>♡ THEJU · KEEP SHINING · THEJU · YOU ARE A LITTLE BIT OF MAGIC · THEJU · KEEP SHINING · THEJU · YOU ARE A LITTLE BIT OF MAGIC · </span></div>
+<section class="section fade"><div class="heading"><div><div class="kicker">A note from the heart · 01</div><h2>Dear Thejasri,<br>this is for you.</h2></div><p>TAKE A BREATH.<br>READ IT SLOWLY.<br>IT'S ALL YOURS.</p></div>
+<div class="letter-card"><div class="letter-top"><span>Just between us</span><span>For Theju · With love</span></div><div class="letter"><p>Dear Theju,</p><p>Some people have a way of making the world feel softer and brighter without even trying. You are one of those people.</p><p>I hope you always see the lovely things that make you who you are — your own sparkle, your kind heart, your little quirks, and the way you make ordinary moments memorable.</p><p>May life bring you unexpected joy, beautiful beginnings, belly laughs, and all the good things your heart has been quietly wishing for.</p><p>Never forget: there is only one you, and that is pretty wonderful.</p><div class="signature">With lots of love, ♡</div></div></div></section>
+<section class="section fade" style="padding-top:25px"><div class="heading"><div><div class="kicker">The things that make you, you · 02</div><h2>Three little<br>things to remember.</h2></div><p>A FEW REMINDERS<br>FOR YOUR POCKET<br>OF HAPPY.</p></div>
+<div class="cards"><article class="card"><div class="card-no">01 / YOUR LIGHT</div><div><span class="card-icon">☼</span><h3>Golden energy</h3><p>You bring a little sunshine with you. Even the simple days feel brighter.</p></div></article><article class="card"><div class="card-no">02 / YOUR HEART</div><div><span class="card-icon">♡</span><h3>Quiet magic</h3><p>Your kindness and strength are a lovely combination. Never lose either.</p></div></article><article class="card"><div class="card-no">03 / YOURSELF</div><div><span class="card-icon">✿</span><h3>One of one</h3><p>No one else gets to be Theju. Keep being your wonderfully original self.</p></div></article></div></section>
+<section class="quote fade"><div class="mono">A LITTLE REMINDER · 03</div><blockquote>“The world doesn't need another you. It needs you, exactly as you are.”</blockquote><div class="mono">— A THOUGHT FOR THEJU ♡</div></section>
+<section class="final fade"><div class="kicker">And before you go...</div><h2>Keep being<br><em>you, Theju.</em></h2><p>Stay curious. Laugh loudly. Dream beautifully.<br>And please remember how loved and appreciated you are.</p><button id="surpriseBtn">A tiny surprise for you ✳</button><div class="reveal" id="surprise">Psst, Theju… if you ever forget how special you are, come back here. This little corner will always be cheering for you. Sending you the biggest warm hug. ♡</div></section>
+</main><footer><span>THEJU · MADE WITH LOVE</span><span>ONLY YOU. ALWAYS YOU. ✳</span></footer>
+<script>
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+document.getElementById('surpriseBtn').addEventListener('click',()=>{const n=document.getElementById('surprise');n.classList.toggle('show');document.getElementById('surpriseBtn').textContent=n.classList.contains('show')?'A hug, just for you ♡':'A tiny surprise for you ✳';for(let i=0;i<9;i++){const h=document.createElement('span');h.className='float-heart';h.textContent=['♡','✿','✧'][i%3];h.style.left=(8+Math.random()*84)+'vw';h.style.fontSize=(15+Math.random()*20)+'px';h.style.animationDuration=(3.5+Math.random()*2)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),6000)}});
+</script>
+<div class="progress-line" id="progressLine"></div><div class="cursor-glow" id="cursorGlow"></div>
+<script>
+(()=>{
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const root=document.documentElement, glow=document.getElementById('cursorGlow');
+ const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;root.style.setProperty('--scroll-progress',(max>0?scrollY/max*100:0)+'%')};
+ addEventListener('scroll',update,{passive:true});update();
+ if(!reduced && matchMedia('(pointer:fine)').matches){
+  addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+  addEventListener('pointerdown',e=>{for(let i=0;i<5;i++){const el=document.createElement('i');el.className='float-heart';el.textContent=['✧','♡','✿'][i%3];el.style.left=(e.clientX+(Math.random()-.5)*70)+'px';el.style.top=e.clientY+'px';el.style.bottom='auto';el.style.animationDuration='2.2s';document.body.append(el);setTimeout(()=>el.remove(),2400)}});
+ }
+ // A few tiny twinkles live inside the hero artwork.
+ const stage=document.querySelector('.stage');
+ if(stage&&!reduced){const layer=document.createElement('div');layer.className='twinkle-layer';for(let i=0;i<18;i++){const d=document.createElement('i');d.className='twinkle-dot';d.style.left=(8+Math.random()*84)+'%';d.style.top=(5+Math.random()*88)+'%';d.style.animationDelay=(Math.random()*3)+'s';d.style.animationDuration=(2+Math.random()*3)+'s';layer.append(d)}stage.append(layer)}
+ // Gentle falling petals, with a low frequency so the page stays elegant.
+ if(!reduced){const symbols=['✿','✧','♡','·'];const drop=()=>{const el=document.createElement('span');el.className='petal';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=(Math.random()*100)+'vw';el.style.fontSize=(12+Math.random()*13)+'px';el.style.setProperty('--drift',((Math.random()-.5)*180)+'px');el.style.animationDuration=(8+Math.random()*7)+'s';document.body.append(el);setTimeout(()=>el.remove(),16000)};setInterval(drop,950)}
+ // A subtle pointer tilt on the hero artwork.
+ if(stage&&!reduced&&matchMedia('(pointer:fine)').matches){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;const arch=stage.querySelector('.arch');if(arch)arch.style.transform=`translate(${x*9}px,${y*8}px)`});stage.addEventListener('pointerleave',()=>{const arch=stage.querySelector('.arch');if(arch)arch.style.transform=''})}
+})();
+</script>
+
+</body></html>
